@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width initial-scale=1.0">
+        <title>My Reminders</title>
+
+        <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}">
+    </head>
+
+    <body>
+        <main class="app">
+            <header class="header">
+                <div>
+                    <h1>ꟻƎЯXXO REMINDERXX</h1>
+                </div>
+
+                <div class="date">
+                    <span>Today</span>
+                    <strong>August 14</strong>
+                </div>
+            </header>
+
+            <section class="add-reminder">
+                <h2>Add a Reminder</h2>
+                <form action="/add" method="POST">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="reminder">Reminder</label>
+                            <input
+                                type="text"
+                                id="reminder"
+                                name="reminder"
+                                placeholder="What do you need to remember"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="time">Time</label>
+                            <input type="time" id="time" name="time" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category" required>
+                                <option value="self">Self</option>
+                                <option value="work">Work</option>
+                                <option value="birthdays">Birthdays</option>
+                                <option value="events">Events</option>
+                            </select>
+                        </div>
+
+                        <button type="submit">Add Reminder</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="category-section">
+                <div class="section-header">
+                    <h2>Categories</h2>
+                </div>
+
+                <div class="category-map">
+                    <div class="category-circle self">
+                        <h3>Self</h3>
+                        <span class="category-count">{{ category_count['self'] }} reminders</span>
+                    </div>
+
+                    <div class="category-circle work">
+                        <h3>Work</h3>
+                        <span class="category-count">{{ category_count['work'] }} reminders</span>
+                    </div>
+
+                    <div class="category-circle birthdays">
+                        <h3>Birthdays</h3>
+                        <span class="category-count">{{ category_count['birthdays'] }} reminders</span>
+                    </div>
+
+                    <div class="category-circle events">
+                        <h3>Events</h3>
+                        <span class="category-count">{{ category_count['events'] }} reminders</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="reminders">
+                <div class="section-header">
+                    <h2>Upcoming</h2>
+                    <span class="reminder-count">{{ total_reminders }} reminders</span>
+                </div>
+
+                <div class="reminder-list">
+                    {% for reminder in reminders %}
+                    <div class="reminder">
+                        <form action="{{ url_for('complete_reminder', reminder_id=reminder['id']) }}" method="POST">
+                            <button class="complete-button" type="submit">✓</button>
+                        </form>
+
+                        <div class="reminder-content">
+                            <h3>{{ reminder['text'] }}</h3>
+                            <p>{{ reminder['date'] }} · {{ reminder['time'] }}</p>
+                        </div>
+
+                        <form action="{{ url_for('delete_reminder', reminder_id=reminder['id']) }}" method="POST">
+                            <button class="delete-button">X</button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="completed">
+                <div class="section-header">
+                    <h2>Completed</h2>
+                </div>
+
+                {% for completed_reminder in completed_reminders %}
+                <div class="completed-item">
+                    <span>✓</span>
+                    <p>{{completed_reminder['text']}}</p>
+                </div>
+                {% endfor %}
+            </section>
+        </main>
+    </body>
+</html>

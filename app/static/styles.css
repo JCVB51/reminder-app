@@ -1,0 +1,431 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #fffff0;
+    color: #202124;
+}
+
+.app {
+    width: 90%;
+    max-width: 1000px;
+    margin: 60px auto;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 36px;
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: #777;
+    font-size: 16px;
+}
+
+.date {
+    text-align: right;
+}
+
+.date span {
+    display: block;
+    color: #888;
+    font-size: 14px;
+}
+
+.date strong {
+    font-size: 18px;
+}
+
+/* ADD REMINDER */
+.add-reminder {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 35px;
+    outline: 2px solid black;
+}
+
+.add-reminder h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    align-items: end;
+}
+
+.input-group {
+    flex: 1;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 7px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #6c63ff;
+}
+
+.input-group select {
+    cursor: pointer;
+}
+
+/* BUTTON */
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.form-row > button {
+    background: #00ad43 ;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.form-row > button:hover {
+    background: #574fd6;
+}
+
+/* CATEGORY SECTION */
+.category-section {
+    margin-bottom: 45px;
+}
+
+.category-section .section-header {
+    margin-bottom: 10px;
+}
+
+/* CATEGORY MAP  */
+.category-map {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Allows the circles to extend slightly outside the normal container */
+    padding: 35px 0;
+}
+
+/* CATEGORY CIRCLES */
+.category-circle {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    /* Negative margin creates the overlap between the four circles */
+    margin-left: -55px;
+
+    /* Transparency allows the overlapping --> colors to blend together */
+    border: 2px solid rgba(255, 255, 255, 0.7);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* The first circle doesn't overlap --> anything to its left */
+.category-circle:first-child {
+    margin-left: 0;
+}
+
+/* CATEGORY COLORS */
+/* Self - Pink */
+.category-circle.self {
+    background:
+    radial-gradient(
+      circle at 15% 10%,
+      #fff1f5 0%,
+      #f8b6cb 35%,
+      transparent 65%
+    ),
+    linear-gradient(
+      to bottom,
+      #f8c8d8 0%,
+      #ff2f75 100%
+    );
+    z-index: 1;
+}
+
+/* Work - Green */
+.category-circle.work {
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            #d8f5ef 0%,
+            #72c9bc 35%,
+            transparent 65%
+        ),
+        linear-gradient(
+            to bottom,
+            #8bd8cb 0%,
+            #073A35 100%
+        );
+    z-index: 2;
+}
+
+/* Birthdays - Yellow */
+.category-circle.birthdays {
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            #fffde7 0%,
+            #f9e77a 35%,
+            transparent 70%
+        ),
+        linear-gradient(
+            to bottom,
+            #fff3a3 0%,
+            #f6da39 100%
+        );
+    z-index: 3;
+}
+
+/* Events - Blue */
+.category-circle.events {
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            #d9f4ff 0%,
+            #72c5e5 35%,
+            transparent 65%
+        ),
+        linear-gradient(
+            to bottom,
+            #73c9e8 0%,
+            #008BC2 100%
+        );
+    z-index: 4;
+}
+
+/* CATEGORY TEXT */
+.category-circle h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.category-count {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+/* CATEGORY HOVER */
+.category-circle:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* SECTION HEADER */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+}
+
+.reminder-count {
+    color: #888;
+    font-size: 14px;
+}
+
+/* REMINDER LIST */
+.reminder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reminder {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    outline: 2px solid black;
+}
+
+.complete-button {
+    width: 30px;
+    height: 30px;
+
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 50%;
+
+    color: transparent;
+    margin-right: 15px;
+}
+
+.complete-button:hover {
+    border-color: #6c63ff;
+    color: #6c63ff;
+}
+
+.reminder-content {
+    flex: 1;
+}
+
+.reminder-content h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.reminder-content p {
+    font-size: 13px;
+    color: #888;
+}
+
+.delete-button {
+    border: none;
+    background: transparent;
+    color: #aaa;
+    font-size: 22px;
+    padding: 5px 10px;
+}
+
+.delete-button:hover {
+    color: #e05252;
+}
+
+/* COMPLETED */
+.completed {
+    margin-top: 40px;
+}
+
+.completed-item {
+    background: #eeeef0;
+    color: #999;
+
+    padding: 15px 18px;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    outline: 2px solid black;
+}
+
+.completed-item span {
+    color: #6c63ff;
+}
+
+.completed-item p {
+    text-decoration: line-through;
+}
+
+@media (max-width: 900px) {
+    .category-map {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 35px 30px;
+    }
+
+    .category-circle {
+        width: 190px;
+        height: 190px;
+        min-width: 190px;
+        margin-left: -40px;
+    }
+
+    .category-circle:first-child {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 700px) {
+    .app {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .date {
+        display: none;
+    }
+
+    .form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-row > button {
+        width: 100%;
+    }
+
+    .category-map {
+        justify-content: flex-start;
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .category-circle {
+        width: 170px;
+        height: 170px;
+        min-width: 170px;
+        margin-left: -35px;
+    }
+
+    .category-circle h3 {
+        font-size: 16px;
+    }
+
+    .category-count {
+        font-size: 13px;
+    }
+}
