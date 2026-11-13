@@ -23,7 +23,7 @@
 
             <section class="add-reminder">
                 <h2>Add a Reminder</h2>
-                <form action="/add" method="POST">
+                <form action="{{ url_for('add_reminder') }}" method="POST">
                     <div class="form-row">
                         <div class="input-group">
                             <label for="reminder">Reminder</label>
