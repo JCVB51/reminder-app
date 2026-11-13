@@ -1,5 +1,9 @@
-from app import app
 from livereload import Server
+
+from app import create_app
+
+
+app = create_app()
 
 if __name__ == '__main__':
     server = Server(app.wsgi_app)
