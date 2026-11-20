@@ -1,8 +1,11 @@
 from flask import Flask
 
-app = Flask(__name__)
-
-from app import routes
-
 from app.database import init_db
-init_db()
+from app.routes import reminders_bp
+
+
+def create_app():
+    app = Flask(__name__)
+    app.register_blueprint(reminders_bp)
+    init_db()
+    return app

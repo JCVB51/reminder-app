@@ -1,10 +1,11 @@
-from flask import render_template, request, redirect, url_for
-from app import app
+from flask import Blueprint, render_template, request, redirect, url_for
 from app.database import get_db_connection
 
+reminders_bp = Blueprint('reminders', __name__)
 
-@app.route('/')
-@app.route('/index')
+
+@reminders_bp.route('/')
+@reminders_bp.route('/index')
 def index():
     connection = get_db_connection()
 
@@ -38,7 +39,7 @@ def index():
 
     return render_template('index.html', reminders = reminders, category_count = category_count, total_reminders=total_reminders, completed_reminders=completed_reminders)
 
-@app.route('/add', methods = ['POST'])
+@reminders_bp.route('/add', methods = ['POST'])
 def add_reminder():
     text = request.form['reminder']
     date = request.form['date']
@@ -51,9 +52,9 @@ def add_reminder():
     connection.commit()
     connection.close()
 
-    return redirect(url_for('index'))
+    return redirect(url_for('reminders.index'))
 
-@app.route('/complete/<int:reminder_id>', methods=['POST'])
+@reminders_bp.route('/complete/<int:reminder_id>', methods=['POST'])
 def complete_reminder(reminder_id):
     connection = get_db_connection()
     connection.execute("""
@@ -64,9 +65,9 @@ def complete_reminder(reminder_id):
     connection.commit()
     connection.close()
 
-    return redirect(url_for('index'))
+    return redirect(url_for('reminders.index'))
 
-@app.route('/delete/<int:reminder_id>', methods=['POST'])
+@reminders_bp.route('/delete/<int:reminder_id>', methods=['POST'])
 def delete_reminder(reminder_id):
     connection= get_db_connection()
     connection.execute("""
@@ -76,4 +77,4 @@ def delete_reminder(reminder_id):
     connection.commit()
     connection.close()
 
-    return redirect(url_for('index'))
+    return redirect(url_for('reminders.index'))
