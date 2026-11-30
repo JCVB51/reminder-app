@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in · Ferxxo Reminders{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<main class="auth-shell">
+    <section class="auth-card" aria-labelledby="login-heading">
+        <div class="auth-header">
+            <div class="brand-mark-wrap" aria-hidden="true">
+                <img
+                    class="auth-mark"
+                    src="{{ url_for('static', filename='images/ferxxo-x-mark.png') }}"
+                    alt=""
+                >
+            </div>
+            <p class="auth-brand">ꟻƎЯXXO REMINDERXX</p>
+        </div>
+
+        <h1 id="login-heading">Sign in</h1>
+        <p class="auth-lead">Use your email to open your private reminders.</p>
+
+        <form class="auth-form" method="POST" action="{{ url_for('auth.login') }}" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="input-group">
+                {{ form.email.label }}
+                {{ form.email(
+                    class="field-input" ~ (" field-input-error" if form.email.errors else ""),
+                    autocomplete="email",
+                    placeholder="you@example.com",
+                    **({"aria-invalid": "true"} if form.email.errors else {})
+                ) }}
+                {% for error in form.email.errors %}
+                    <span class="field-error" role="alert">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="input-group">
+                {{ form.password.label }}
+                {{ form.password(
+                    class="field-input" ~ (" field-input-error" if form.password.errors else ""),
+                    autocomplete="current-password",
+                    placeholder="Enter your password",
+                    **({"aria-invalid": "true"} if form.password.errors else {})
+                ) }}
+                {% for error in form.password.errors %}
+                    <span class="field-error" role="alert">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="primary-button") }}
+        </form>
+
+        <p class="auth-switch">
+            New here?
+            <a href="{{ url_for('auth.register') }}">Create an account</a>
+        </p>
+    </section>
+</main>
+{% endblock %}
