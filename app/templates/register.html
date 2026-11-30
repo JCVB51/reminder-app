@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Create account · Ferxxo Reminders{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<main class="auth-shell">
+    <section class="auth-card" aria-labelledby="register-heading">
+        <div class="auth-header">
+            <div class="brand-mark-wrap" aria-hidden="true">
+                <img
+                    class="auth-mark"
+                    src="{{ url_for('static', filename='images/ferxxo-x-mark.png') }}"
+                    alt=""
+                >
+            </div>
+            <p class="auth-brand">ꟻƎЯXXO REMINDERXX</p>
+        </div>
+
+        <h1 id="register-heading">Create account</h1>
+        <p class="auth-lead">Pick a display name and email. Passwords are stored as hashes, never as plain text.</p>
+
+        <form class="auth-form" method="POST" action="{{ url_for('auth.register') }}" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="input-group">
+                {{ form.display_name.label }}
+                {{ form.display_name(
+                    class="field-input" ~ (" field-input-error" if form.display_name.errors else ""),
+                    autocomplete="nickname",
+                    placeholder="How should we greet you?",
+                    **({"aria-invalid": "true"} if form.display_name.errors else {})
+                ) }}
+                {% for error in form.display_name.errors %}
+                    <span class="field-error" role="alert">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="input-group">
+                {{ form.email.label }}
+                {{ form.email(
+                    class="field-input" ~ (" field-input-error" if form.email.errors else ""),
+                    autocomplete="email",
+                    placeholder="you@example.com",
+                    **({"aria-invalid": "true"} if form.email.errors else {})
+                ) }}
+                {% for error in form.email.errors %}
+                    <span class="field-error" role="alert">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="input-group">
+                {{ form.password.label }}
+                {{ form.password(
+                    class="field-input" ~ (" field-input-error" if form.password.errors else ""),
+                    autocomplete="new-password",
+                    placeholder="At least 8 characters",
+                    **({"aria-invalid": "true"} if form.password.errors else {})
+                ) }}
+                {% for error in form.password.errors %}
+                    <span class="field-error" role="alert">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="input-group">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password(
+                    class="field-input" ~ (" field-input-error" if form.confirm_password.errors else ""),
+                    autocomplete="new-password",
+                    placeholder="Repeat your password",
+                    **({"aria-invalid": "true"} if form.confirm_password.errors else {})
+                ) }}
+                {% for error in form.confirm_password.errors %}
+                    <span class="field-error" role="alert">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="primary-button") }}
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}">Sign in</a>
+        </p>
+    </section>
+</main>
+{% endblock %}
